@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.1",
+  "id": "a3f7c2e1-8b4d-4a9e-9c1f-2d6e8a0b5c3d",
+  "developer": {
+    "name": "Fiverr MCP connector",
+    "websiteUrl": "https://www.fiverr.com/mcp",
+    "privacyUrl": "https://www.fiverr.com/legal-portal/privacy/privacy-policy",
+    "termsOfUseUrl": "https://www.fiverr.com/legal-portal/legal-terms/terms-of-service"
+  },
+  "name": {
+    "short": "Fiverr MCP",
+    "full": "Fiverr MCP for Microsoft 365 Copilot"
+  },
+  "description": {
+    "short": "Search Fiverr freelancers and scope work with Mira",
+    "full": "Unofficial connector to Fiverr's hosted MCP server at https://mcp.fiverr.com/mcp. Search and compare freelancers, read profiles and reviews, and scope a brief with Mira. Ordering and payment stay on Fiverr. No API key. This package is not published by Fiverr."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#1DBF73",
+  "agentConnectors": [
+    {
+      "id": "fiverr",
+      "displayName": "Fiverr",
+      "description": "Fiverr's official remote MCP server for freelancer search, reviews, and Mira briefs.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://mcp.fiverr.com/mcp",
+          "mcpToolDescription": {
+            "file": "toolDescription.json"
+          },
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    }
+  ]
+}

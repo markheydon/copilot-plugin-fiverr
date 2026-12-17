@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Documentation style (no em dash)
+        run: bash scripts/verify-no-em-dash.sh
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore Repo.slnx
+
+      - name: Verify formatting
+        run: dotnet format Repo.slnx --no-restore --verify-no-changes --verbosity minimal
+
+  build-test-package:
+    name: Build, test & package
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Clean, restore, build, and test
+        run: |
+          dotnet clean Repo.slnx
+          dotnet restore Repo.slnx
+          dotnet build Repo.slnx --no-restore --configuration Release -warnaserror
+          dotnet test Repo.slnx --no-build --configuration Release --report-trx --results-directory TestResults
+
+      - name: Validate manifest and build upload zip
+        run: |
+          bash scripts/validate-manifest.sh
+          bash scripts/package.sh
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: TestResults/*.trx
+
+      - name: Upload plugin package
+        uses: actions/upload-artifact@v4
+        with:
+          name: fiverr-mcp-copilot-zip
+          path: dist/fiverr-mcp-copilot.zip

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support Policy
+    url: https://github.com/markheydon/copilot-plugin-fiverr/blob/main/SUPPORT.md
+    about: Read support routing and expectations before opening an issue.
+  - name: Open an issue
+    url: https://github.com/markheydon/copilot-plugin-fiverr/issues/new/choose
+    about: Report packaging, manifest, or documentation problems in this repository.
+  - name: Security Vulnerability Reporting
+    url: https://github.com/markheydon/copilot-plugin-fiverr/security/policy
+    about: Report vulnerabilities privately and review the disclosure policy.
